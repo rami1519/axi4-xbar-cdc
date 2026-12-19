@@ -1,0 +1,11 @@
+plugin -i slang
+read_slang --top axi4_xbar_cdc_top -f scripts/rtl.f
+hierarchy -check -top axi4_xbar_cdc_top
+
+synth -top axi4_xbar_cdc_top
+dfflibmap -liberty synth/lib/nangate45_typ.lib
+abc -D 5000 -liberty synth/lib/nangate45_typ.lib
+opt_clean -purge
+
+stat -liberty synth/lib/nangate45_typ.lib
+write_verilog -noattr -noexpr build/synth/axi4_xbar_cdc_top_netlist.v

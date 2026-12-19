@@ -1,0 +1,16 @@
+plugin -i slang
+read_slang --top axi4_xbar_cdc_top \
+  -G M_AW_SLICE=axi4_xbar_pkg::slice_mode_e'(2) \
+  -G M_AR_SLICE=axi4_xbar_pkg::slice_mode_e'(2) \
+  -G S_AW_SLICE=axi4_xbar_pkg::slice_mode_e'(1) \
+  -G S_AR_SLICE=axi4_xbar_pkg::slice_mode_e'(1) \
+  -f scripts/rtl.f
+hierarchy -check -top axi4_xbar_cdc_top
+
+synth -top axi4_xbar_cdc_top
+dfflibmap -liberty synth/lib/nangate45_typ.lib
+abc -D 4500 -liberty synth/lib/nangate45_typ.lib
+opt_clean -purge
+
+stat -liberty synth/lib/nangate45_typ.lib
+write_verilog -noattr -noexpr build/synth/axi4_xbar_cdc_top_mask_abc4500.v

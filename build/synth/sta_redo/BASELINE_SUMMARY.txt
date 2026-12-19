@@ -1,0 +1,7 @@
+timestamp=2026-12-19T09:27:03+00:00
+netlist=./build/synth/sta_redo/fullslice_buf_hi_sta.v
+sdc=./build/synth/sta_redo/axi4_xbar_cdc_top_baseline_8p5ns.sdc (clk_core=8.5ns / ~117.6MHz, clk_m0=6.0ns / 166.7MHz)
+max_wns=0.00
+max_tns=0.00
+min_wns=0.00
+min_tns=0.00

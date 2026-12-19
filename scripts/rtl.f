@@ -1,0 +1,12 @@
+rtl/pkg/axi4_xbar_pkg.sv
+rtl/common/axi4_reg_slice.sv
+rtl/common/sync_fifo.sv
+rtl/cdc/async_gray_fifo.sv
+rtl/cdc/axi4_cdc_bridge.sv
+rtl/xbar/axi4_addr_dec.sv
+rtl/xbar/axi4_rr_arbiter.sv
+rtl/xbar/axi4_decerr_slv.sv
+rtl/xbar/axi4_id_table.sv
+rtl/xbar/axi4_w_order_fifo.sv
+rtl/xbar/axi4_xbar_top.sv
+rtl/axi4_xbar_cdc_top.sv

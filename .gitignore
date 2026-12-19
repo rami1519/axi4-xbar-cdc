@@ -1,0 +1,19 @@
+# Verilator / simulation build artifacts & scratch logs
+build/sim_rand/
+build/sim_rand_dbg/
+build/sim_mut/
+obj_dir/
+*.vcd
+*.fst
+*.log
+!build/synth/sta_redo/BASELINE_SUMMARY.txt
+!build/synth/sta_redo/RUN_LOG.md
+
+# Large synthesis netlists / intermediate ODBs (optional: remove these 2 lines if you want them tracked)
+build/synth/sta_redo/*.v
+build/synth/sta_redo/*.odb
+
+# OS / editor clutter
+__pycache__/
+*.pyc
+.DS_Store
