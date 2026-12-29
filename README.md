@@ -2,7 +2,7 @@
 
 A cozy 3x3 AXI4 crossbar that keeps its cool across clock domains—and drains mid-burst resets cleanly.
 
-Frozen at **v1** (`d0d66c1`) with a verified RTL/CDC simulation baseline and a pre-CTS Nangate45 static timing checkpoint.
+Frozen at **v1.2-freeze** (`eb3b093`) with `rst_sync_2ff` wired across the CDC FIFOs, Verilator 5.054+ reproducibility, and an 8.5 ns (~118 MHz) OpenSTA baseline (restricted Nangate `.lib` files excluded).
 
 ## Layout
 
@@ -19,7 +19,7 @@ Frozen at **v1** (`d0d66c1`) with a verified RTL/CDC simulation baseline and a p
 ## Checkpoint Summary
 
 - **Pre-CTS STA (unpipelined):** `0.00 ns` setup/hold WNS & TNS at `clk_core = 8.5 ns` (~117.6 MHz), `clk_m0 = 6.0 ns` (166.7 MHz) on `fullslice_buf_hi_sta.v` (`35,681.51 um^2`, `42.04%` seq). PnR is deferred.
-- **Randomized CDC + Xbar (`Vtb_axi4_xbar_rand`):** `25/25` repeatable runs passed (`199 B-resps`, `640 R-beats` per run across Phases A, B, and C).
+- **Randomized CDC + Xbar (`Vtb_axi4_xbar_rand`):** 1,000-seed sweep passed on Verilator 5.054+ (`199 B-resps`, `640 R-beats` per run across Phases A, B, and C), plus `4/4` seeded bug-injection runtime catches.
 - **Mutation gate (`scripts/run_bug_injection.py`):** `4/4` seeded faults caught in simulation (`MUT-1`..`MUT-4`).
 
 ## Reproduce
