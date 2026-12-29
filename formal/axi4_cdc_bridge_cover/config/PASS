@@ -1,9 +1,0 @@
-Elapsed clock time [H:MM:SS (secs)]: 0:00:04 (4)
-Elapsed process time [H:MM:SS (secs)]: 0:00:04 (4)
-engine_0 (smtbmc boolector) returned pass
-cover trace: engine_0/trace0.vcd
-cover trace: engine_0/trace0.yw
-  reached cover statement axi4_cdc_bridge_formal._witness_.check_833 at axi4_cdc_bridge_formal.sv:270.7-270.41 step 11
-cover trace: engine_0/trace1.vcd
-cover trace: engine_0/trace1.yw
-  reached cover statement axi4_cdc_bridge_formal._witness_.check_829 at axi4_cdc_bridge_formal.sv:269.7-269.51 step 26

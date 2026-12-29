@@ -1,9 +1,0 @@
-Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
-Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
-engine_0 (smtbmc boolector) returned pass
-cover trace: engine_0/trace0.vcd
-cover trace: engine_0/trace0.yw
-  reached cover statement async_gray_fifo_formal._witness_.check_async_gray_fifo_formal_sv_95_cover_78 at async_gray_fifo_formal.sv:95.7-95.22 step 9
-cover trace: engine_0/trace1.vcd
-cover trace: engine_0/trace1.yw
-  reached cover statement async_gray_fifo_formal._witness_.check_async_gray_fifo_formal_sv_96_cover_79 at async_gray_fifo_formal.sv:96.7-96.48 step 26
