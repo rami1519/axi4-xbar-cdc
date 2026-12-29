@@ -148,6 +148,18 @@ module axi4_cdc_bridge #(
   end
   assign src_rst_sync_n = src_rst_sync_q[1];
 
+  logic src_fifo_rst_n, dst_fifo_rst_n;
+  rst_sync_2ff u_src_rst_sync (
+    .clk         (src_clk_i),
+    .async_rst_n (fifo_rst_n),
+    .sync_rst_n  (src_fifo_rst_n)
+  );
+  rst_sync_2ff u_dst_rst_sync (
+    .clk         (dst_clk_i),
+    .async_rst_n (fifo_rst_n),
+    .sync_rst_n  (dst_fifo_rst_n)
+  );
+
   // Tracks source domain reset status inside destination clock domain
   always_ff @(posedge dst_clk_i or negedge dst_rst_ni) begin
     if (!dst_rst_ni) begin
@@ -204,28 +216,28 @@ module axi4_cdc_bridge #(
   assign r_rinc          = s_axi_rvalid_o && s_axi_rready_i;
 
   async_gray_fifo #(.DATA_W($bits(ax_pay_t)), .DEPTH(FIFO_DEPTH)) u_aw_afifo (
-    .wclk_i(src_clk_i), .wrst_ni(fifo_rst_n), .winc_i(aw_winc), .wdata_i(aw_src_in), .wfull_o(aw_wfull),
-    .rclk_i(dst_clk_i), .rrst_ni(fifo_rst_n), .rinc_i(aw_rinc), .rdata_o(aw_dst_out), .rempty_o(aw_rempty)
+    .wclk_i(src_clk_i), .wrst_ni(src_fifo_rst_n), .winc_i(aw_winc), .wdata_i(aw_src_in), .wfull_o(aw_wfull),
+    .rclk_i(dst_clk_i), .rrst_ni(dst_fifo_rst_n), .rinc_i(aw_rinc), .rdata_o(aw_dst_out), .rempty_o(aw_rempty)
   );
 
   async_gray_fifo #(.DATA_W($bits(w_pay_t)), .DEPTH(FIFO_DEPTH)) u_w_afifo (
-    .wclk_i(src_clk_i), .wrst_ni(fifo_rst_n), .winc_i(w_winc), .wdata_i(w_src_in), .wfull_o(w_wfull),
-    .rclk_i(dst_clk_i), .rrst_ni(fifo_rst_n), .rinc_i(w_rinc), .rdata_o(w_dst_out), .rempty_o(w_rempty)
+    .wclk_i(src_clk_i), .wrst_ni(src_fifo_rst_n), .winc_i(w_winc), .wdata_i(w_src_in), .wfull_o(w_wfull),
+    .rclk_i(dst_clk_i), .rrst_ni(dst_fifo_rst_n), .rinc_i(w_rinc), .rdata_o(w_dst_out), .rempty_o(w_rempty)
   );
 
   async_gray_fifo #(.DATA_W($bits(b_pay_t)), .DEPTH(FIFO_DEPTH)) u_b_afifo (
-    .wclk_i(dst_clk_i), .wrst_ni(fifo_rst_n), .winc_i(b_winc), .wdata_i(b_dst_in), .wfull_o(b_wfull),
-    .rclk_i(src_clk_i), .rrst_ni(fifo_rst_n), .rinc_i(b_rinc), .rdata_o(b_src_out), .rempty_o(b_rempty)
+    .wclk_i(dst_clk_i), .wrst_ni(dst_fifo_rst_n), .winc_i(b_winc), .wdata_i(b_dst_in), .wfull_o(b_wfull),
+    .rclk_i(src_clk_i), .rrst_ni(src_fifo_rst_n), .rinc_i(b_rinc), .rdata_o(b_src_out), .rempty_o(b_rempty)
   );
 
   async_gray_fifo #(.DATA_W($bits(ax_pay_t)), .DEPTH(FIFO_DEPTH)) u_ar_afifo (
-    .wclk_i(src_clk_i), .wrst_ni(fifo_rst_n), .winc_i(ar_winc), .wdata_i(ar_src_in), .wfull_o(ar_wfull),
-    .rclk_i(dst_clk_i), .rrst_ni(fifo_rst_n), .rinc_i(ar_rinc), .rdata_o(ar_dst_out), .rempty_o(ar_rempty)
+    .wclk_i(src_clk_i), .wrst_ni(src_fifo_rst_n), .winc_i(ar_winc), .wdata_i(ar_src_in), .wfull_o(ar_wfull),
+    .rclk_i(dst_clk_i), .rrst_ni(dst_fifo_rst_n), .rinc_i(ar_rinc), .rdata_o(ar_dst_out), .rempty_o(ar_rempty)
   );
 
   async_gray_fifo #(.DATA_W($bits(r_pay_t)), .DEPTH(FIFO_DEPTH)) u_r_afifo (
-    .wclk_i(dst_clk_i), .wrst_ni(fifo_rst_n), .winc_i(r_winc), .wdata_i(r_dst_in), .wfull_o(r_wfull),
-    .rclk_i(src_clk_i), .rrst_ni(fifo_rst_n), .rinc_i(r_rinc), .rdata_o(r_src_out), .rempty_o(r_rempty)
+    .wclk_i(dst_clk_i), .wrst_ni(dst_fifo_rst_n), .winc_i(r_winc), .wdata_i(r_dst_in), .wfull_o(r_wfull),
+    .rclk_i(src_clk_i), .rrst_ni(src_fifo_rst_n), .rinc_i(r_rinc), .rdata_o(r_src_out), .rempty_o(r_rempty)
   );
 
   // ---------------------------------------------------------------------------
