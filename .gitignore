@@ -18,3 +18,15 @@ __pycache__/
 *.pyc
 .DS_Store
 *.lib
+build/sim*/
+build/sim_mut/
+build/sby_smoke/
+build/uvm_smoke/
+formal/**/model/
+formal/**/engine_0/
+formal/**/PASS
+formal/**/status*
+formal/**/logfile.txt
+*.bak
+*.bak.*
+.history_sta
