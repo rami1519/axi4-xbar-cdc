@@ -47,3 +47,8 @@ python3 scripts/run_bug_injection.py
 - **Reset drain semantics:** Beats still buffered in the CDC FIFO when M0 asserts reset are dropped during domain drain.
 - **Seed sweeps:** Verified 100/100 seeds (`+verilator+seed+1`..`100`) on Verilator 5.055 after fixing the mid-burst reset race.
 - **STA baseline:** Reproducible via `build/synth/sta_redo/baseline_max.tcl` and `baseline_min.tcl` against `axi4_xbar_cdc_top_baseline_8p5ns.sdc`. Restricted Nangate `.lib` files are excluded from version control.
+
+## Formal Verification
+
+- **Scopes & bounds:** Bounded model checking (BMC) via SymbiYosys + `boolector` (`formal/async_gray_fifo.sby` at depth 20 with cover at 32; `formal/axi4_cdc_bridge.sby` at depth 22 with cover at 28), using `slang` to elaborate `rst_sync_2ff.sv` alongside the CDC FIFOs.
+- **Bridge caveat:** The `axi4_cdc_bridge` formal check assumes downstream is always ready; backpressure/stall corner cases are covered by the randomized Verilator sweep (`tb/sv/tb_axi4_xbar_rand.sv`) and mutation suite.
