@@ -1,0 +1,18 @@
+[options]
+multiclock on
+mode bmc
+depth 22
+
+[engines]
+smtbmc boolector
+
+[script]
+plugin -i slang
+read_slang --top axi4_cdc_bridge_formal -DFORMAL sync_fifo.sv async_gray_fifo.sv axi4_cdc_bridge.sv axi4_cdc_bridge_formal.sv
+prep -top axi4_cdc_bridge_formal
+
+[files]
+rtl/common/sync_fifo.sv
+rtl/cdc/async_gray_fifo.sv
+rtl/cdc/axi4_cdc_bridge.sv
+formal/axi4_cdc_bridge_formal.sv

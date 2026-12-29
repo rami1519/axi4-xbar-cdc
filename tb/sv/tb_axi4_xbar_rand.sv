@@ -847,8 +847,17 @@ module tb_axi4_xbar_rand;
         #1ns;
         m0_wvalid <= 1'b0;
 
-        // Wait 6 core cycles so AW + beats [0..1] cross into core domain, then reset M0 mid-burst
-        repeat (6) @(posedge clk);
+        // Wait for beat 1 to land in slave 2 (bounded) before mid-burst M0 reset
+        begin
+          int unsigned w_cyc;
+          w_cyc = 0;
+          while ((slv_mem[2][17] !== 32'hFACE_0011) && (w_cyc < 200)) begin
+            @(posedge clk);
+            w_cyc++;
+          end
+          assert (w_cyc < 200)
+            else $fatal(1, "beat 1 never reached slave 2 within 200 cycles");
+        end
         m0_ignore_resp = 1'b1;
         m0_rst_n       = 1'b0;
         begin

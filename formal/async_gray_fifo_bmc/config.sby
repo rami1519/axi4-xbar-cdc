@@ -1,0 +1,15 @@
+[options]
+multiclock on
+mode bmc
+depth 20
+
+[engines]
+smtbmc boolector
+
+[script]
+read -formal -sv async_gray_fifo.sv async_gray_fifo_formal.sv
+prep -top async_gray_fifo_formal
+
+[files]
+rtl/cdc/async_gray_fifo.sv
+formal/async_gray_fifo_formal.sv

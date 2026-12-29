@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-12T05:59:38" hostname="LAPTOP-N252DVJS" package="axi4_cdc_bridge" id="0" name="bmc" tests="27" errors="0" failures="0" time="3" skipped="2">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="bmc" name="build execution" time="0">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in axi4_cdc_bridge_formal at async_gray_fifo.sv:146.9-146.68" time="0" type="ASSERT" location="async_gray_fifo.sv:146.9-146.68" id="_witness_.check_159">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in axi4_cdc_bridge_formal at async_gray_fifo.sv:159.9-159.68" time="0" type="ASSERT" location="async_gray_fifo.sv:159.9-159.68" id="_witness_.check_168">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in axi4_cdc_bridge_formal at async_gray_fifo.sv:146.9-146.68" time="0" type="ASSERT" location="async_gray_fifo.sv:146.9-146.68" id="_witness_.check_229">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in axi4_cdc_bridge_formal at async_gray_fifo.sv:159.9-159.68" time="0" type="ASSERT" location="async_gray_fifo.sv:159.9-159.68" id="_witness_.check_238">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in axi4_cdc_bridge_formal at async_gray_fifo.sv:146.9-146.68" time="0" type="ASSERT" location="async_gray_fifo.sv:146.9-146.68" id="_witness_.check_299">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in axi4_cdc_bridge_formal at async_gray_fifo.sv:159.9-159.68" time="0" type="ASSERT" location="async_gray_fifo.sv:159.9-159.68" id="_witness_.check_308">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in axi4_cdc_bridge_formal at async_gray_fifo.sv:146.9-146.68" time="0" type="ASSERT" location="async_gray_fifo.sv:146.9-146.68" id="_witness_.check_369">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in axi4_cdc_bridge_formal at async_gray_fifo.sv:159.9-159.68" time="0" type="ASSERT" location="async_gray_fifo.sv:159.9-159.68" id="_witness_.check_378">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in axi4_cdc_bridge_formal at axi4_cdc_bridge_formal.sv:230.9-230.34" time="0" type="ASSERT" location="axi4_cdc_bridge_formal.sv:230.9-230.34" id="_witness_.check_763">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in axi4_cdc_bridge_formal at axi4_cdc_bridge_formal.sv:231.9-231.81" time="0" type="ASSERT" location="axi4_cdc_bridge_formal.sv:231.9-231.81" id="_witness_.check_766">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in axi4_cdc_bridge_formal at axi4_cdc_bridge_formal.sv:234.9-234.33" time="0" type="ASSERT" location="axi4_cdc_bridge_formal.sv:234.9-234.33" id="_witness_.check_770">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in axi4_cdc_bridge_formal at axi4_cdc_bridge_formal.sv:235.9-235.80" time="0" type="ASSERT" location="axi4_cdc_bridge_formal.sv:235.9-235.80" id="_witness_.check_773">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in axi4_cdc_bridge_formal at axi4_cdc_bridge_formal.sv:238.9-238.34" time="0" type="ASSERT" location="axi4_cdc_bridge_formal.sv:238.9-238.34" id="_witness_.check_777">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in axi4_cdc_bridge_formal at axi4_cdc_bridge_formal.sv:239.9-239.81" time="0" type="ASSERT" location="axi4_cdc_bridge_formal.sv:239.9-239.81" id="_witness_.check_780">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in axi4_cdc_bridge_formal at axi4_cdc_bridge_formal.sv:251.9-251.38" time="0" type="ASSERT" location="axi4_cdc_bridge_formal.sv:251.9-251.38" id="_witness_.check_790">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in axi4_cdc_bridge_formal at axi4_cdc_bridge_formal.sv:252.9-252.33" time="0" type="ASSERT" location="axi4_cdc_bridge_formal.sv:252.9-252.33" id="_witness_.check_794">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in axi4_cdc_bridge_formal at axi4_cdc_bridge_formal.sv:253.9-253.40" time="0" type="ASSERT" location="axi4_cdc_bridge_formal.sv:253.9-253.40" id="_witness_.check_797">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in axi4_cdc_bridge_formal at axi4_cdc_bridge_formal.sv:254.9-254.41" time="0" type="ASSERT" location="axi4_cdc_bridge_formal.sv:254.9-254.41" id="_witness_.check_801">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in axi4_cdc_bridge_formal at axi4_cdc_bridge_formal.sv:258.7-258.32" time="0" type="ASSERT" location="axi4_cdc_bridge_formal.sv:258.7-258.32" id="_witness_.check_805">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in axi4_cdc_bridge_formal at axi4_cdc_bridge_formal.sv:262.9-262.74" time="0" type="ASSERT" location="axi4_cdc_bridge_formal.sv:262.9-262.74" id="_witness_.check_809">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in axi4_cdc_bridge_formal at axi4_cdc_bridge_formal.sv:263.9-263.42" time="0" type="ASSERT" location="axi4_cdc_bridge_formal.sv:263.9-263.42" id="_witness_.check_817">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in axi4_cdc_bridge_formal at axi4_cdc_bridge_formal.sv:264.9-264.42" time="0" type="ASSERT" location="axi4_cdc_bridge_formal.sv:264.9-264.42" id="_witness_.check_821">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in axi4_cdc_bridge_formal at axi4_cdc_bridge_formal.sv:265.9-265.42" time="0" type="ASSERT" location="axi4_cdc_bridge_formal.sv:265.9-265.42" id="_witness_.check_825">
+</testcase>
+<testcase classname="bmc" name="Property COVER in axi4_cdc_bridge_formal at axi4_cdc_bridge_formal.sv:269.7-269.51" time="0" type="COVER" location="axi4_cdc_bridge_formal.sv:269.7-269.51" id="_witness_.check_829">
+<skipped />
+</testcase>
+<testcase classname="bmc" name="Property COVER in axi4_cdc_bridge_formal at axi4_cdc_bridge_formal.sv:270.7-270.41" time="0" type="COVER" location="axi4_cdc_bridge_formal.sv:270.7-270.41" id="_witness_.check_833">
+<skipped />
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in axi4_cdc_bridge_formal at async_gray_fifo.sv:146.9-146.68" time="0" type="ASSERT" location="async_gray_fifo.sv:146.9-146.68" id="_witness_.check_89">
+</testcase>
+<testcase classname="bmc" name="Property ASSERT in axi4_cdc_bridge_formal at async_gray_fifo.sv:159.9-159.68" time="0" type="ASSERT" location="async_gray_fifo.sv:159.9-159.68" id="_witness_.check_98">
+</testcase>
+<system-out>SBY  5:59:35 [formal/axi4_cdc_bridge_bmc] Removing directory '/home/vatsaram/vlsi/axi4_xbar_cdc/formal/axi4_cdc_bridge_bmc'.
+SBY  5:59:35 [formal/axi4_cdc_bridge_bmc] Copy '/home/vatsaram/vlsi/axi4_xbar_cdc/rtl/common/sync_fifo.sv' to '/home/vatsaram/vlsi/axi4_xbar_cdc/formal/axi4_cdc_bridge_bmc/src/sync_fifo.sv'.
+SBY  5:59:35 [formal/axi4_cdc_bridge_bmc] Copy '/home/vatsaram/vlsi/axi4_xbar_cdc/rtl/cdc/async_gray_fifo.sv' to '/home/vatsaram/vlsi/axi4_xbar_cdc/formal/axi4_cdc_bridge_bmc/src/async_gray_fifo.sv'.
+SBY  5:59:35 [formal/axi4_cdc_bridge_bmc] Copy '/home/vatsaram/vlsi/axi4_xbar_cdc/rtl/cdc/axi4_cdc_bridge.sv' to '/home/vatsaram/vlsi/axi4_xbar_cdc/formal/axi4_cdc_bridge_bmc/src/axi4_cdc_bridge.sv'.
+SBY  5:59:35 [formal/axi4_cdc_bridge_bmc] Copy '/home/vatsaram/vlsi/axi4_xbar_cdc/formal/axi4_cdc_bridge_formal.sv' to '/home/vatsaram/vlsi/axi4_xbar_cdc/formal/axi4_cdc_bridge_bmc/src/axi4_cdc_bridge_formal.sv'.
+SBY  5:59:35 [formal/axi4_cdc_bridge_bmc] engine_0: smtbmc boolector
+SBY  5:59:35 [formal/axi4_cdc_bridge_bmc] base: starting process &quot;cd formal/axi4_cdc_bridge_bmc/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY  5:59:35 [formal/axi4_cdc_bridge_bmc] base: finished (returncode=0)
+SBY  5:59:35 [formal/axi4_cdc_bridge_bmc] prep: starting process &quot;cd formal/axi4_cdc_bridge_bmc/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY  5:59:35 [formal/axi4_cdc_bridge_bmc] prep: finished (returncode=0)
+SBY  5:59:35 [formal/axi4_cdc_bridge_bmc] smt2: starting process &quot;cd formal/axi4_cdc_bridge_bmc/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY  5:59:35 [formal/axi4_cdc_bridge_bmc] smt2: finished (returncode=0)
+SBY  5:59:35 [formal/axi4_cdc_bridge_bmc] engine_0: starting process &quot;cd formal/axi4_cdc_bridge_bmc; yosys-smtbmc -s boolector --presat --unroll --noprogress -t 22  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY  5:59:35 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Solver: boolector
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assertions in step 8..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assumptions in step 9..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assertions in step 9..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assumptions in step 10..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assertions in step 10..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assumptions in step 11..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assertions in step 11..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assumptions in step 12..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assertions in step 12..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assumptions in step 13..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assertions in step 13..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assumptions in step 14..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assertions in step 14..
+SBY  5:59:36 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:00  Checking assumptions in step 15..
+SBY  5:59:37 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:01  Checking assertions in step 15..
+SBY  5:59:37 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:01  Checking assumptions in step 16..
+SBY  5:59:37 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:01  Checking assertions in step 16..
+SBY  5:59:37 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:01  Checking assumptions in step 17..
+SBY  5:59:37 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:01  Checking assertions in step 17..
+SBY  5:59:37 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:01  Checking assumptions in step 18..
+SBY  5:59:37 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:01  Checking assertions in step 18..
+SBY  5:59:37 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:01  Checking assumptions in step 19..
+SBY  5:59:37 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:01  Checking assertions in step 19..
+SBY  5:59:37 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:01  Checking assumptions in step 20..
+SBY  5:59:37 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:01  Checking assertions in step 20..
+SBY  5:59:38 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:02  Checking assumptions in step 21..
+SBY  5:59:38 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:02  Checking assertions in step 21..
+SBY  5:59:38 [formal/axi4_cdc_bridge_bmc] engine_0: ##   0:00:02  Status: passed
+SBY  5:59:38 [formal/axi4_cdc_bridge_bmc] engine_0: finished (returncode=0)
+SBY  5:59:38 [formal/axi4_cdc_bridge_bmc] engine_0: Status returned by engine: pass
+SBY  5:59:38 [formal/axi4_cdc_bridge_bmc] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:02 (2)
+SBY  5:59:38 [formal/axi4_cdc_bridge_bmc] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:03 (3)
+SBY  5:59:38 [formal/axi4_cdc_bridge_bmc] summary: engine_0 (smtbmc boolector) returned pass
+SBY  5:59:38 [formal/axi4_cdc_bridge_bmc] summary: engine_0 did not produce any traces
+SBY  5:59:38 [formal/axi4_cdc_bridge_bmc] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

@@ -1,0 +1,43 @@
+read_slang --top axi_xbar_3x3_wrap \
+  -I third_party/axi/include \
+  -I third_party/common_cells/include \
+  third_party/common_cells/src/cc_pkg.sv \
+  third_party/common_cells/src/cc_unread.sv \
+  third_party/common_cells/src/cc_onehot.sv \
+  third_party/common_cells/src/cc_onehot_to_bin.sv \
+  third_party/common_cells/src/cc_lzc.sv \
+  third_party/common_cells/src/cc_addr_decode.sv \
+  third_party/common_cells/src/cc_addr_decode_dync.sv \
+  third_party/common_cells/src/cc_delta_counter.sv \
+  third_party/common_cells/src/cc_counter.sv \
+  third_party/common_cells/src/cc_fall_through_register.sv \
+  third_party/common_cells/src/cc_stream_register.sv \
+  third_party/common_cells/src/cc_spill_register_flushable.sv \
+  third_party/common_cells/src/cc_spill_register.sv \
+  third_party/common_cells/src/cc_fifo.sv \
+  third_party/common_cells/src/cc_stream_fifo.sv \
+  third_party/common_cells/src/cc_stream_fifo_optimal_wrap.sv \
+  third_party/common_cells/src/cc_rr_arb_tree.sv \
+  third_party/common_cells/src/cc_id_queue.sv \
+  third_party/axi/src/axi_pkg.sv \
+  third_party/axi/src/axi_cut.sv \
+  third_party/axi/src/axi_multicut.sv \
+  third_party/axi/src/axi_id_prepend.sv \
+  third_party/axi/src/axi_burst_splitter_gran.sv \
+  third_party/axi/src/axi_burst_splitter.sv \
+  third_party/axi/src/axi_err_slv.sv \
+  third_party/axi/src/axi_demux_id_counters.sv \
+  third_party/axi/src/axi_demux_simple.sv \
+  third_party/axi/src/axi_demux.sv \
+  third_party/axi/src/axi_mux.sv \
+  third_party/axi/src/axi_xbar_unmuxed.sv \
+  third_party/axi/src/axi_xbar.sv \
+  build/p0_xbar_synth/axi_xbar_3x3_wrap.sv
+
+hierarchy -check -top axi_xbar_3x3_wrap
+synth -top axi_xbar_3x3_wrap
+dfflibmap -liberty synth/lib/nangate45_typ.lib
+abc -D 5000 -liberty synth/lib/nangate45_typ.lib
+opt_clean -purge
+stat -liberty synth/lib/nangate45_typ.lib
+write_verilog -noattr -noexpr build/p0_xbar_synth/axi_xbar_3x3_netlist.v

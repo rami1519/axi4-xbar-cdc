@@ -1,0 +1,33 @@
+module axi4_addr_dec
+  import axi4_xbar_pkg::*;
+#(
+  parameter int unsigned ADDR_W    = 32,
+  parameter int unsigned NO_SLAVES = 3,
+  parameter int unsigned NO_RULES  = 3,
+  localparam int unsigned IDX_W    = $clog2(NO_SLAVES + 1)
+) (
+  input  logic [ADDR_W-1:0]              addr_i,
+  input  addr_rule_t [NO_RULES-1:0]      addr_map_i,
+  output logic [IDX_W-1:0]               slv_idx_o,
+  output logic                           dec_valid_o
+);
+
+  logic [63:0] addr_64;
+  assign addr_64 = {{(64 - ADDR_W){1'b0}}, addr_i};
+
+  always_comb begin
+    // Default route: virtual DECERR subordinate at index NO_SLAVES
+    slv_idx_o   = IDX_W'(NO_SLAVES);
+    dec_valid_o = 1'b0;
+
+    for (int unsigned r = 0; r < NO_RULES; r++) begin
+      if ((addr_64 >= addr_map_i[r].start_addr) &&
+          (addr_64 <  addr_map_i[r].end_addr)   &&
+          (addr_map_i[r].idx < NO_SLAVES)) begin
+        slv_idx_o   = addr_map_i[r].idx[IDX_W-1:0];
+        dec_valid_o = 1'b1;
+      end
+    end
+  end
+
+endmodule

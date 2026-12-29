@@ -10,3 +10,4 @@ rtl/xbar/axi4_id_table.sv
 rtl/xbar/axi4_w_order_fifo.sv
 rtl/xbar/axi4_xbar_top.sv
 rtl/axi4_xbar_cdc_top.sv
+rtl/cdc/rst_sync_2ff.sv

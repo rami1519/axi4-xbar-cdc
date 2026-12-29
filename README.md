@@ -29,7 +29,7 @@ verilator --binary --timing --timescale 1ns/1ps -Wall --assert \
   -Wno-DECLFILENAME \
   --Mdir ./build/sim_rand_dbg \
   -f scripts/rtl.f \
-  tb/uvm/tb_axi4_xbar_rand.sv \
+  tb/sv/tb_axi4_xbar_rand.sv \
   --top-module tb_axi4_xbar_rand
 
 ./build/sim_rand_dbg/Vtb_axi4_xbar_rand
@@ -41,3 +41,9 @@ python3 scripts/run_bug_injection.py
 * Add runtime `+SEED` sweeps and differential checks against a reference crossbar (e.g., PULP `axi_xbar`).
 * Evaluate an RTL pipeline cut on `u_ar_dec` -> `u_ar_id_tbl` if a `200 MHz` target is needed.
 * Run PnR once OpenROAD and Nangate45 LEF/RC assets are available.
+
+## Notes & Caveats
+
+- **Reset drain semantics:** Beats still buffered in the CDC FIFO when M0 asserts reset are dropped during domain drain.
+- **Seed sweeps:** Verified 100/100 seeds (`+verilator+seed+1`..`100`) on Verilator 5.055 after fixing the mid-burst reset race.
+- **STA baseline:** Reproducible via `build/synth/sta_redo/baseline_max.tcl` and `baseline_min.tcl` against `axi4_xbar_cdc_top_baseline_8p5ns.sdc`. Restricted Nangate `.lib` files are excluded from version control.

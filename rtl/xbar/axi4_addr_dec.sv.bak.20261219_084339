@@ -1,0 +1,50 @@
+module axi4_addr_dec #(
+  parameter int unsigned ADDR_WIDTH  = 64,
+  parameter int unsigned NUM_SLAVES  = 3,
+  parameter logic [NUM_SLAVES-1:0][ADDR_WIDTH-1:0] BASE_ADDR = '0,
+  // Size in bytes; must be a power of 2 for exact mask decoding.
+  parameter logic [NUM_SLAVES-1:0][ADDR_WIDTH-1:0] REGION_SIZE = '0
+) (
+  input  logic [ADDR_WIDTH-1:0] addr,
+  output logic [NUM_SLAVES-1:0] slv_hit_oh,
+  output logic [$clog2(NUM_SLAVES+1)-1:0] slv_idx, // NUM_SLAVES => DECERR
+  output logic                  decerr
+);
+
+  function automatic logic [ADDR_WIDTH-1:0] size_to_mask(input logic [ADDR_WIDTH-1:0] sz);
+    return ~(sz - {{(ADDR_WIDTH-1){1'b0}}, 1'b1});
+  endfunction
+
+  always_comb begin
+    slv_hit_oh = '0;
+    slv_idx    = NUM_SLAVES[$clog2(NUM_SLAVES+1)-1:0];
+    decerr     = 1'b1;
+
+    for (int s = 0; s < NUM_SLAVES; s++) begin
+      logic [ADDR_WIDTH-1:0] mask;
+      logic                  is_pow2;
+      logic                  aligned_ok;
+      logic                  hit;
+
+      mask       = size_to_mask(REGION_SIZE[s]);
+      is_pow2    = (REGION_SIZE[s] != '0) && ((REGION_SIZE[s] & (REGION_SIZE[s] - 1'b1)) == '0);
+      aligned_ok = ((BASE_ADDR[s] & ~mask) == '0);
+      hit        = is_pow2 && aligned_ok && (((addr ^ BASE_ADDR[s]) & mask) == '0);
+
+      slv_hit_oh[s] = hit;
+      if (hit) begin
+        slv_idx = s[$clog2(NUM_SLAVES+1)-1:0];
+        decerr  = 1'b0;
+      end
+    end
+  end
+
+`ifndef SYNTHESIS
+  always_comb begin
+    if ($onehot0(slv_hit_oh) == 1'b0) begin
+      $error("axi4_addr_dec: overlapping slave hit for addr=0x%h oh=%b", addr, slv_hit_oh);
+    end
+  end
+`endif
+
+endmodule

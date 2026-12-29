@@ -12,8 +12,8 @@ MUTATIONS = [
     {
         "name": "MUT-2: Premature W-Order FIFO Pop Before WLAST",
         "file": "rtl/xbar/axi4_xbar_top.sv",
-        "old":  ".pop_i      (s_w_last_fire[s]),",
-        "new":  ".pop_i      ((s_w_valid[s] && s_w_ready[s]) | (s_w_last_fire[s] & 1'b0)),",
+        "old":  "assign s_w_last_fire[s] = s_w_valid[s] && s_w_ready[s] && s_w_pay[s].last;",
+        "new":  "assign s_w_last_fire[s] = s_w_valid[s] && s_w_ready[s];",
     },
     {
         "name": "MUT-3: Raw Binary Pointer Crossing in Async FIFO",
@@ -36,7 +36,11 @@ def run_cmd(cmd, timeout=60):
         return subprocess.CompletedProcess(cmd, returncode=124, stdout="TIMEOUT (Deadlock detected)")
 
 def main():
+    ver = run_cmd(["verilator", "--version"], timeout=15)
+    print(f"Toolchain: {(ver.stdout or '').strip()}")
+
     caught = 0
+    build_errors = 0
     for mut in MUTATIONS:
         path = mut["file"]
         with open(path, "r") as f:
@@ -49,12 +53,13 @@ def main():
 
             bld = run_cmd([
                 "verilator", "--binary", "--timing", "--timescale", "1ns/1ps",
-                "-Wall", "--assert", "--top-module", "tb_axi4_xbar_rand",
-                "-Mdir", "build/sim_mut", "-f", "scripts/rtl.f", "tb/uvm/tb_axi4_xbar_rand.sv"
+                "-Wall", "--assert", "-Wno-DECLFILENAME", "--top-module", "tb_axi4_xbar_rand",
+                "-Mdir", "build/sim_mut", "-f", "scripts/rtl.f", "tb/sv/tb_axi4_xbar_rand.sv"
             ])
             if bld.returncode != 0:
-                print(f"[CAUGHT at compile] {mut['name']}")
-                caught += 1
+                build_errors += 1
+                print(f"[BUILD_ERROR]       {mut['name']} (rc={bld.returncode})")
+                print(bld.stdout.strip())
                 continue
 
             sim = run_cmd(["./build/sim_mut/Vtb_axi4_xbar_rand"], timeout=20)
@@ -68,8 +73,8 @@ def main():
             with open(path, "w") as f:
                 f.write(orig)
 
-    print(f"\nBug-Injection Summary: {caught}/{len(MUTATIONS)} seeded bugs caught.")
-    if caught != len(MUTATIONS):
+    print(f"\nBug-Injection Summary: {caught}/{len(MUTATIONS)} runtime-caught, {build_errors} build errors.")
+    if build_errors != 0 or caught != len(MUTATIONS):
         sys.exit(1)
 
 if __name__ == "__main__":
